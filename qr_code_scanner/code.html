@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan &amp; Pay — Super.money</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD600',
+        'on-primary': '#111111',
+        'primary-soft': '#FFF5B8',
+        'on-primary-soft': '#3A3000',
+        'ink': '#111111',
+        'on-ink': '#FFFFFF',
+        'ink-muted': '#262629',
+        'on-ink-muted': '#F4F4F6',
+        'background': '#F6F6F8',
+        'on-background': '#111111',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-container-low': '#FAFAFC',
+        'surface-container': '#EFEFF3',
+        'surface-container-high': '#E4E4EA',
+        'on-surface-variant': '#5C5C66',
+        'outline': '#8E8E98',
+        'outline-variant': '#E2E2E8',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-ink text-on-ink font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-ink flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Controls -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <a href="../home/HomeDashboard.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-ink-muted text-on-ink hover:bg-on-ink/20 transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-ink">Scan any UPI QR</span>
+      <button type="button" onclick="toggleFlash(this)" aria-label="Toggle flashlight" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-ink-muted text-on-ink hover:bg-on-ink/20 transition-colors">
+        <span id="flash-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">flash_off</span>
+      </button>
+    </header>
+
+    <!-- Viewfinder Area -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-gutter-xl py-gutter-xl">
+      <div class="relative w-64 h-64 rounded-2xl bg-ink-muted/60 border border-on-ink/15 flex items-center justify-center">
+        <!-- Yellow Corner Brackets -->
+        <div class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-primary rounded-tl-xl"></div>
+        <div class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-primary rounded-tr-xl"></div>
+        <div class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-primary rounded-bl-xl"></div>
+        <div class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-primary rounded-br-xl"></div>
+
+        <!-- Simulated QR Target -->
+        <a href="../payment-amount/EnterPaymentAmount.html" class="flex flex-col items-center gap-gutter-sm text-center p-gutter-lg group">
+          <span class="material-symbols-outlined text-[64px] text-primary/90 group-hover:scale-105 transition-transform" aria-hidden="true">qr_code_2</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-ink">Tap QR to simulate scan</span>
+        </a>
+      </div>
+
+      <!-- Gallery & My QR Pills -->
+      <div class="flex items-center gap-gutter-md">
+        <a href="../payment-amount/EnterPaymentAmount.html" class="inline-flex items-center gap-gutter-xs bg-ink-muted text-on-ink px-gutter-lg py-gutter-sm rounded-full border border-on-ink/15 hover:bg-on-ink/15">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">photo_library</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Upload QR</span>
+        </a>
+        <a href="../profile/ProfileSettings.html" class="inline-flex items-center gap-gutter-xs bg-ink-muted text-on-ink px-gutter-lg py-gutter-sm rounded-full border border-on-ink/15 hover:bg-on-ink/15">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">qr_code</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">My QR Code</span>
+        </a>
+      </div>
+    </main>
+
+    <!-- Bottom Quick Pay Sheet -->
+    <footer class="bg-surface text-on-surface rounded-2xl p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Or pay a number / UPI ID</span>
+        <a href="../send-money/SelectContact.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">All contacts</a>
+      </div>
+      <a href="../send-money/SelectContact.html" class="flex items-center gap-gutter-sm bg-surface-container border border-outline-variant rounded-full px-gutter-lg py-gutter-md text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md">Enter mobile number or UPI ID</span>
+      </a>
+      <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+        <a href="../payment-amount/EnterPaymentAmount.html" class="flex flex-col items-center gap-gutter-xs">
+          <div class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center font-title text-title-md">PN</div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Priya</span>
+        </a>
+        <a href="../payment-amount/EnterPaymentAmount.html" class="flex flex-col items-center gap-gutter-xs">
+          <div class="w-11 h-11 rounded-full bg-surface-container text-on-surface flex items-center justify-center font-title text-title-md">AM</div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Aarav</span>
+        </a>
+        <a href="../payment-amount/EnterPaymentAmount.html" class="flex flex-col items-center gap-gutter-xs">
+          <div class="w-11 h-11 rounded-full bg-surface-container text-on-surface flex items-center justify-center font-title text-title-md">KI</div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Kavya</span>
+        </a>
+        <a href="../payment-amount/EnterPaymentAmount.html" class="flex flex-col items-center gap-gutter-xs">
+          <div class="w-11 h-11 rounded-full bg-surface-container text-on-surface flex items-center justify-center font-title text-title-md">VS</div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Vikram</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    let flashOn = false;
+    function toggleFlash(btn) {
+      flashOn = !flashOn;
+      document.getElementById('flash-icon').textContent = flashOn ? 'flash_on' : 'flash_off';
+      btn.classList.toggle('bg-primary', flashOn);
+      btn.classList.toggle('text-on-primary', flashOn);
+    }
+  </script>
+
+
+</body></html>

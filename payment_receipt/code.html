@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Receipt — Super.money</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD600',
+        'on-primary': '#111111',
+        'primary-soft': '#FFF5B8',
+        'on-primary-soft': '#3A3000',
+        'ink': '#111111',
+        'on-ink': '#FFFFFF',
+        'ink-muted': '#262629',
+        'on-ink-muted': '#F4F4F6',
+        'background': '#F6F6F8',
+        'on-background': '#111111',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-container-low': '#FAFAFC',
+        'surface-container': '#EFEFF3',
+        'surface-container-high': '#E4E4EA',
+        'on-surface-variant': '#5C5C66',
+        'outline': '#8E8E98',
+        'outline-variant': '#E2E2E8',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-background flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-gutter-md py-gutter-xs">
+      <a href="../activity/TransactionHistory.html" aria-label="Back to Activity" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface border border-outline-variant text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Transaction Receipt</h1>
+      <button type="button" onclick="shareReceipt(this)" aria-label="Share receipt" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface border border-outline-variant text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+      </button>
+    </header>
+
+    <!-- Receipt Card -->
+    <main class="flex-1 flex flex-col justify-center py-gutter-lg">
+      <article class="bg-surface border border-outline-variant rounded-2xl overflow-hidden shadow-sm">
+        <!-- Top Band -->
+        <div class="bg-ink text-on-ink p-gutter-xl flex flex-col items-center text-center gap-gutter-xs">
+          <div class="inline-flex items-center gap-gutter-xs bg-success-container text-on-success-container px-gutter-md py-gutter-xs rounded-full">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Completed</span>
+          </div>
+          <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-ink tabular-nums pt-gutter-xs">₹850.00</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink/75">09 Dec 2026, 10:42 AM</p>
+        </div>
+
+        <!-- Details Rows -->
+        <div class="p-gutter-xl flex flex-col gap-gutter-md divide-y divide-outline-variant">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Paid to</span>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Priya Nair</p>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">priya.nair@okhdfcbank</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-title text-title-md shrink-0">PN</div>
+          </div>
+
+          <div class="pt-gutter-md flex items-center justify-between gap-gutter-md">
+            <div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Paid from</span>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">HDFC Bank •• 4821</p>
+            </div>
+            <span class="material-symbols-outlined text-[22px] text-on-surface-variant" aria-hidden="true">account_balance</span>
+          </div>
+
+          <div class="pt-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">UPI Transaction ID</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">434291084712</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Note</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Dinner split at Indiranagar</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cashback Earned</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success tabular-nums">+₹24.00</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Actions -->
+    <footer class="flex flex-col gap-gutter-sm">
+      <a href="../payment-amount/EnterPaymentAmount.html" class="w-full inline-flex items-center justify-center bg-primary text-on-primary font-label text-label-lg py-gutter-md rounded-full hover:opacity-90">
+        <span data-design-text-token="label-lg">Pay Priya Again</span>
+      </a>
+      <a href="../profile/ProfileSettings.html#help" class="w-full inline-flex items-center justify-center bg-surface border border-outline-variant text-on-surface font-label text-label-md py-gutter-md rounded-full hover:bg-surface-container">
+        <span data-design-text-token="label-md">Report an Issue</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    function shareReceipt(btn) {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px] text-success">check</span>';
+      setTimeout(() => {
+        btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">share</span>';
+      }, 1500);
+    }
+  </script>
+
+
+</body></html>

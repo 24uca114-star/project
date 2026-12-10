@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Super.money</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD600',
+        'on-primary': '#111111',
+        'primary-soft': '#FFF5B8',
+        'on-primary-soft': '#3A3000',
+        'ink': '#111111',
+        'on-ink': '#FFFFFF',
+        'ink-muted': '#262629',
+        'on-ink-muted': '#F4F4F6',
+        'background': '#F6F6F8',
+        'on-background': '#111111',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-container-low': '#FAFAFC',
+        'surface-container': '#EFEFF3',
+        'surface-container-high': '#E4E4EA',
+        'on-surface-variant': '#5C5C66',
+        'outline': '#8E8E98',
+        'outline-variant': '#E2E2E8',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-background flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-background/95 border-b border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-ink flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-none">super.money</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">UPI • Cashback</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../profile/ProfileSettings.html#help" aria-label="Help and support" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+        </a>
+        <button type="button" onclick="toggleNotifications()" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span>
+        </button>
+        <a href="../profile/ProfileSettings.html" aria-label="User profile" class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYsoiuv1CVO-cYnIABplDa_x6v6gZ44tA9Jj8WuIFTwnHNf9zF2w9idMBydSCbgLbQR3E99wEXDS-p_phFeK7XgK-3AfTCM2LrvA3IVM4mKChShcJhdAHIFS5Aj-wMNh9fdsDkVk6AAMQqdsaLjpr0xfmZUcIcolOzX0-v7O7FGC3GTH15KmfV0nMO5bE3WjwBBHkcwgFCE0wuOl4oHONguafQ4guJn-WSgPb9MH-8u6y2Ds_Aqw" alt="Rohan Sharma" class="w-full h-full object-cover">
+        </a>
+      </div>
+    </header>
+
+    <!-- Notification Toast Banner (Hidden by default) -->
+    <div id="notif-toast" class="hidden mx-gutter-lg mt-gutter-md bg-ink text-on-ink rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">celebration</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-ink">₹24.00 cashback credited from Priya Nair UPI</span>
+      </div>
+      <button type="button" onclick="toggleNotifications()" aria-label="Dismiss" class="text-on-ink/70 hover:text-on-ink">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <main class="flex-1 px-gutter-lg pt-gutter-lg flex flex-col gap-section">
+
+      <!-- Balance & Scan Hero Card -->
+      <section aria-label="Balance and primary UPI actions" class="bg-ink text-on-ink rounded-2xl p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-ink/70">HDFC Bank •• 4821</span>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="balance-value" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-ink tabular-nums">₹48,250.80</span>
+              <button type="button" onclick="toggleBalance()" aria-label="Toggle balance visibility" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ink-muted text-on-ink/80 hover:text-on-ink">
+                <span id="balance-eye-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">rohan.sharma@super</span>
+          </div>
+          <a href="../bank-accounts/BankAccounts.html" class="inline-flex items-center gap-gutter-xs bg-ink-muted text-on-ink px-gutter-md py-gutter-xs rounded-full border border-on-ink/15 hover:bg-on-ink/10 transition-colors shrink-0 whitespace-nowrap">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Check Balance</span>
+          </a>
+        </div>
+
+        <!-- Primary Quick Action Row -->
+        <div class="grid grid-cols-4 gap-gutter-sm pt-gutter-xs">
+          <a href="../upi-scanner/UpiScanner.html" class="flex flex-col items-center gap-gutter-xs group">
+            <div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center group-active:scale-95 transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">qr_code_scanner</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-ink text-center">Scan QR</span>
+          </a>
+          <a href="../send-money/SelectContact.html" class="flex flex-col items-center gap-gutter-xs group">
+            <div class="w-12 h-12 rounded-xl bg-ink-muted text-on-ink flex items-center justify-center group-active:scale-95 transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_upward</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-ink text-center">Send Money</span>
+          </a>
+          <a href="../send-money/SelectContact.html?mode=request" class="flex flex-col items-center gap-gutter-xs group">
+            <div class="w-12 h-12 rounded-xl bg-ink-muted text-on-ink flex items-center justify-center group-active:scale-95 transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_downward</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-ink text-center">Request</span>
+          </a>
+          <a href="../send-money/SelectContact.html" class="flex flex-col items-center gap-gutter-xs group">
+            <div class="w-12 h-12 rounded-xl bg-ink-muted text-on-ink flex items-center justify-center group-active:scale-95 transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">group</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-ink text-center">Pay Contacts</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- UPI Payment Shortcuts Grid -->
+      <section aria-label="UPI Payment Shortcuts" class="bg-surface border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">UPI Transfers</h2>
+          <a href="../bank-accounts/BankAccounts.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">Manage UPI</a>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-md">
+          <a href="../upi-scanner/UpiScanner.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-lg hover:bg-surface-container-low text-center">
+            <div class="w-11 h-11 rounded-md bg-primary-soft text-on-primary-soft flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">qr_code_2</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Scan &amp; Pay</span>
+          </a>
+          <a href="../send-money/SelectContact.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-lg hover:bg-surface-container-low text-center">
+            <div class="w-11 h-11 rounded-md bg-surface-container text-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dialpad</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Pay Number</span>
+          </a>
+          <a href="../send-money/SelectContact.html?tab=bank" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-lg hover:bg-surface-container-low text-center">
+            <div class="w-11 h-11 rounded-md bg-surface-container text-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Bank Transfer</span>
+          </a>
+          <a href="../send-money/SelectContact.html?tab=upi" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-lg hover:bg-surface-container-low text-center">
+            <div class="w-11 h-11 rounded-md bg-surface-container text-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">alternate_email</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Pay UPI ID</span>
+          </a>
+          <a href="../bank-accounts/BankAccounts.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-lg hover:bg-surface-container-low text-center">
+            <div class="w-11 h-11 rounded-md bg-surface-container text-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance_wallet</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Check Balance</span>
+          </a>
+          <a href="../bank-accounts/BankAccounts.html#self-transfer" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-lg hover:bg-surface-container-low text-center">
+            <div class="w-11 h-11 rounded-md bg-surface-container text-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">swap_horiz</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Self Transfer</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Cashback & Rewards Section -->
+      <section aria-label="Cashback and Rewards" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Cashback &amp; Rewards</h2>
+          <a href="../rewards/CashbackRewards.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">See all</a>
+        </div>
+
+        <!-- Cashback Balance Card -->
+        <a href="../rewards/CashbackRewards.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-primary text-on-primary rounded-xl p-gutter-lg flex items-center justify-between gap-gutter-md shadow-sm hover:opacity-95 transition-opacity">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary/80">Cashback Balance</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary tabular-nums">₹1,482.50</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary">Total earned across 64 UPI payments</span>
+          </div>
+          <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+            <span class="inline-flex items-center gap-gutter-xs bg-ink text-on-ink px-gutter-md py-gutter-xs rounded-full font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">redeem</span>
+              <span>2 Scratch Cards</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Rewards Sub-cards Grid -->
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <a href="../rewards/CashbackRewards.html#offers" class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm hover:bg-surface-container-low">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-[22px] text-on-surface" aria-hidden="true">local_offer</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-primary-soft text-on-primary-soft px-gutter-sm py-gutter-xs rounded-full">5% Back</span>
+            </div>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Daily Offers</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Zomato, Zepto &amp; Uber</p>
+            </div>
+          </a>
+
+          <a href="../rewards/CashbackRewards.html#referral" class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm hover:bg-surface-container-low">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-[22px] text-on-surface" aria-hidden="true">diversity_3</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-container text-on-success-container px-gutter-sm py-gutter-xs rounded-full">+₹150</span>
+            </div>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Refer &amp; Earn</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Invite friends to UPI</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Financial Services & Credit Card -->
+      <section aria-label="Financial Services" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Bills &amp; Financial Services</h2>
+          <a href="../activity/TransactionHistory.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">History</a>
+        </div>
+
+        <!-- Super Credit Card Banner -->
+        <div class="bg-surface border border-outline-variant rounded-xl p-gutter-lg flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5Gmb1ULswDVSpOVU8fr94QA5Z43H_27ywErzdFRaVO4gw6J2npcSY07SuVCTiVhDA67WKuqQoRmNrwn7_Rzi1a1aYhclky64eZUELdGQfImWGLF_EuAmuVqBiS3Aeb3E00y_NFsYq_BZcSDTyW60Cmf-ogN-jZpY2j3rpoBHGuJuCg9f3O2nDdWZB47_QEeuIPNQDHx5OxJHpl6TxaUHWxVFnCT288kLdjohZryFeV8xjco-B6VY18M9TVg" alt="Super RuPay UPI Credit Card" class="w-24 h-16 object-cover rounded-md shrink-0">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">superCard RuPay</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-primary text-on-primary px-gutter-xs rounded-sm">FD</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pay merchants via UPI Credit &amp; earn 2% flat</p>
+          </div>
+          <a href="../bank-accounts/BankAccounts.html" aria-label="Manage Super Card" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+
+        <!-- Bill Payments Grid -->
+        <div class="bg-surface border border-outline-variant rounded-xl p-gutter-lg grid grid-cols-4 gap-gutter-sm">
+          <a href="../payment-amount/EnterPaymentAmount.html?biller=Mobile%20Recharge" class="flex flex-col items-center gap-gutter-xs p-gutter-xs rounded-lg hover:bg-surface-container-low text-center">
+            <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smartphone</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Mobile</span>
+          </a>
+          <a href="../payment-amount/EnterPaymentAmount.html?biller=Electricity%20Bill" class="flex flex-col items-center gap-gutter-xs p-gutter-xs rounded-lg hover:bg-surface-container-low text-center">
+            <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">electric_bolt</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Electricity</span>
+          </a>
+          <a href="../payment-amount/EnterPaymentAmount.html?biller=DTH%20Recharge" class="flex flex-col items-center gap-gutter-xs p-gutter-xs rounded-lg hover:bg-surface-container-low text-center">
+            <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tv</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">DTH</span>
+          </a>
+          <a href="../payment-amount/EnterPaymentAmount.html?biller=Insurance" class="flex flex-col items-center gap-gutter-xs p-gutter-xs rounded-lg hover:bg-surface-container-low text-center">
+            <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Insurance</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-surface border-t border-outline-variant px-gutter-lg py-gutter-sm">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../home/HomeDashboard.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface">
+            <div class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../rewards/CashbackRewards.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+            <div class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">redeem</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Rewards</span>
+          </a>
+        </li>
+        <li>
+          <a href="../activity/TransactionHistory.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+            <div class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Activity</span>
+          </a>
+        </li>
+        <li>
+          <a href="../profile/ProfileSettings.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+            <div class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    let balanceVisible = true;
+    function toggleBalance() {
+      balanceVisible = !balanceVisible;
+      const val = document.getElementById('balance-value');
+      const icon = document.getElementById('balance-eye-icon');
+      val.textContent = balanceVisible ? '₹48,250.80' : '₹••••••';
+      icon.textContent = balanceVisible ? 'visibility' : 'visibility_off';
+    }
+    function toggleNotifications() {
+      const toast = document.getElementById('notif-toast');
+      toast.classList.toggle('hidden');
+    }
+  </script>
+
+
+</body></html>
